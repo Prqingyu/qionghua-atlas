@@ -154,6 +154,7 @@
 
     function applyTransform() {
       mapEl.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scale + ')';
+      document.getElementById('zonesLayer').style.transform=mapEl.style.transform;
       for (var i = 0; i < pins.length; i++) {
         pins[i].style.transform='translate(-50%,-50%) scale('+clamp(scale*3,.57,1)+')';
         pins[i].style.left = (tx + items[i].px * scale) + 'px';

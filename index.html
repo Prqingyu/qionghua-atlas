@@ -1,10 +1,38 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>琼华宫 · 山水图志</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#203e39;background:#f6f3e9;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}header,main,footer{width:min(1380px,94%);margin:auto}header,nav,.bar,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:18px 0;border-bottom:1px solid #c5c8b9}h1,h2,h3{font-family:Georgia,"Songti SC",SimSun,serif;margin:0;letter-spacing:.06em}h1{font-size:27px}h2{font-size:clamp(23px,3vw,36px)}h3{font-size:24px}a{color:#8b412b;text-decoration:none}nav a{padding:8px 12px;border-radius:5px}nav a.on,button.active{background:#863d2b;color:white}small,footer{color:#61736a;font-size:14px}.bar{margin:20px 0 14px}button,input{font:inherit;color:inherit;border:1px solid #c8c9bd;background:#fffcf3;border-radius:5px;padding:7px 12px}button{cursor:pointer}.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;--size:clamp(510px,70vh,910px)}#viewer{height:var(--size);position:relative;overflow:hidden;background:#d9dfcf;touch-action:none;cursor:grab;border-radius:6px}#map{max-width:none;user-select:none}aside{display:flex;flex-direction:column;gap:8px;height:var(--size)}#list{overflow:auto}button.row{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;border-bottom:1px solid #dcdcd0;border-radius:0;gap:8px;text-align:left;padding:10px 12px}.pin{position:absolute;border:1px solid #924c37;color:#703523;background:#fff6dc;border-radius:50%;padding:0;width:29px;height:29px;font:bold 13px Georgia;box-shadow:0 1px 4px #0004}.pin.active{z-index:3;outline:3px solid #fff}button:hover{box-shadow:inset 0 0 0 2px #b88257}.tools{margin:12px 0;flex-wrap:wrap}.tools div{display:flex;gap:5px}article{margin:26px 0 46px}article img{width:100%;border-radius:6px;display:block;margin-top:16px}article p{max-width:50em;margin:8px 0}footer{padding:18px 0;border-top:1px solid #c5c8b9}#coord{font:14px monospace} @media(max-width:740px){.grid{grid-template-columns:1fr;--size:52svh}aside{height:300px}h1{font-size:21px}nav{gap:0}nav a{font-size:14px;padding:7px}header{padding:12px 0}.tools{font-size:14px}.bar{margin:12px 0}header small{display:none}.pin{width:24px;height:24px;font-size:12px}}
-[hidden]{display:none!important}.name{flex:1;text-align:left}.num{font:15px Georgia}.pin.active{outline:4px solid white}</style>
-<header><h1>琼华宫 <small>山水图志　卷廿九</small></h1><nav><a href="#plan">正式总图</a><a href="#study">方案预览</a></nav></header>
-<main><section id="official"><div class="bar"><h2>总平面图</h2><a href="plan.png" target="_blank">高清图与索引 ↗</a></div>
-<div class="grid"><div id="viewer"><img id="map" src="map.png" alt="琼华宫全园俯视图" draggable="false"></div><aside><input type="search" id="search" placeholder="搜索编号或建筑名" aria-label="查找建筑"><div id="list"></div></aside></div>
+[hidden]{display:none!important}.name{flex:1;text-align:left}.num{font:15px Georgia}.pin.active{outline:4px solid white}
+#zonesLayer{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+#zonesLayer polygon{stroke-width:2;stroke-linejoin:round;fill-opacity:.38;stroke:#fffae5}
+#zonesLayer text{font:bold 21px "Microsoft YaHei",sans-serif;text-anchor:middle;fill:white;stroke:#182e2b;stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+#key{font-size:14px;display:flex;flex-wrap:wrap;column-gap:20px;row-gap:5px;margin-bottom:12px}
+#key b:before{content:'';display:inline-block;width:12px;height:12px;background:var(--ink);margin-right:6px;border-radius:2px}
+#key small{flex-basis:100%}.zoning .pin:not(.active){opacity:.95;z-index:1}
+@media(max-width:740px){#key{font-size:12px;column-gap:9px}#key small{font-size:12px}.zoning .grid{--size:46svh}#zonesLayer text{font-size:25px}header{gap:2px}nav a{font-size:13px;padding:6px}}
+</style>
+<header><h1>琼华宫 <small>山水图志　卷廿九</small></h1><nav><a href="#plan">正式总图</a><a href="#zones">分区</a><a href="#study">方案预览</a></nav></header>
+<main><section id="official"><div class="bar"><h2>总平面图</h2><a href="plan.png" target="_blank">正式图与索引 ↗</a></div>
+<div id="key" hidden>
+<b style="--ink:#ad4632">中区 · 礼仪中轴</b><b style="--ink:#28508a">西区 · 仙山</b><b style="--ink:#216c51">东区 · 园居</b><b style="--ink:#713c85">高区 · 神居</b><b style="--ink:#a6772a">北区 · 附属</b>
+<small>中轴由南向北依次为 01–04 迎送、05–07 战役指挥、08–11 祭仪与神力核心。紫色标示山脊上的独立组团。边界为示意，北区尚在规划。</small></div><div class="grid"><div id="viewer"><img id="map" src="map.png" alt="琼华宫全园俯视图" draggable="false">
+<svg id="zonesLayer" width="2736" height="2736" viewBox="-456 -456 912 912" style="display:none" aria-label="琼华宫五区及中轴三层示意">
+<polygon fill="#eeaf44" points="-230,-400 -80,-435 86,-428 218,-391 245,-314 180,-280 36,-273 -139,-282 -220,-325"/>
+<polygon fill="#2759ac" points="-112,-160 -157,-194 -224,-182 -340,-151 -402,-90 -388,85 -355,181 -271,178 -191,150 -109,118 -99,44 -109,-45"/>
+<polygon fill="#22ad71" points="110,-174 177,-191 284,-186 359,-156 394,-81 385,105 301,147 185,190 112,157 99,44 109,-45"/>
+<g fill="#a73e37"><polygon points="-99,44 99,44 110,117 61,206 0,290 -61,206 -110,117"/>
+<polygon fill="#dc733b" points="-109,-45 109,-45 99,44 -99,44"/>
+<polygon points="-109,-45 -101,-140 -42,-210 42,-210 101,-140 109,-45"/></g>
+<g fill="#8541ad">
+<polygon points="-396,-178 -332,-269 -271,-262 -210,-194 -252,-147 -324,-158 -381,-132"/>
+<polygon points="-220,-119 -182,-153 -140,-120 -142,-84 -176,-54 -207,-75"/>
+<polygon points="-116,-258 -78,-277 -38,-261 -44,-222 -91,-214"/>
+<polygon points="54,-256 95,-276 121,-245 105,-210 59,-218"/>
+<polygon points="152,-246 201,-268 232,-234 205,-199 162,-197"/>
+<polygon points="287,-216 322,-261 398,-250 420,-189 381,-145 326,-144 293,-171"/></g>
+<text x="0" y="-350">北区 · 后山</text><text x="-282" y="63">西区 · 仙山</text><text x="262" y="32">东区 · 园居</text>
+<text x="-298" y="-286">高区 · 神居</text><text x="343" y="-279">高区 · 神居</text>
+<text y="-142">高层 · 祭仪</text><text y="-23">中层 · 指挥</text><text y="139">下层 · 迎送</text>
+</svg></div><aside><input type="search" id="search" placeholder="搜索编号或建筑名" aria-label="查找建筑"><div id="list"></div></aside></div>
 <div class="tools"><div><button id="minus">−</button><button id="plus">＋</button><button id="reset">全园</button></div><span id="coord">X / Z</span><small>上北下南　·　44 座建筑　·　坐标单位为格</small></div></section>
 <section id="study" hidden><div class="bar"><h2>天枢阁下 · 山腹藏兵</h2><small>概念方案 / 未施工</small></div>
 <p>两室藏在园内水面以上的岩层中。拟从天枢阁侧厅下行，先到西库，再经一道暗门进入东室。入口和联络通道尚未定线。</p>
@@ -13,6 +41,15 @@
 <article><h3>后山　部属山居</h3><p>保留上轮山居草案供对照。图上 A–D 为旧选址，本轮优先讨论天枢阁东西两室。</p><a href="rear29.png"><img loading="lazy" src="rear29.png" alt="上轮后山选址草案"></a></article></section></main>
 <footer>琼华宫　/　第 29 版　　正式图展示已建园区，方案图仅供讨论。</footer>
 <script src="names.js"></script><script>
-function show(){const study=location.hash==='#study';document.querySelector('#study').hidden=!study;document.querySelector('#official').hidden=study;document.querySelectorAll('nav a').forEach((a,i)=>a.classList.toggle('on',!!i===study));window.dispatchEvent(new Event('resize'));scrollTo(0,0)}
+function show(){
+const hash=location.hash||'#plan',study=hash==='#study',zones=hash==='#zones';
+document.querySelector('#study').hidden=!study;
+document.querySelector('#official').hidden=study;
+document.querySelector('#key').hidden=!zones;
+document.querySelector('#zonesLayer').style.display=zones?'block':'none';
+document.body.classList.toggle('zoning',zones);
+document.querySelector('#official h2').textContent=zones?'五区与中轴三层':'总平面图';
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash===hash));
+window.dispatchEvent(new Event('resize'));scrollTo(0,0)}
 onhashchange=show
-</script><script src="atlas-map.js"></script><script>window.addEventListener('load',show)</script></html>
+</script><script src="atlas-map.js?v=zones1"></script><script>window.addEventListener('load',show)</script></html>
