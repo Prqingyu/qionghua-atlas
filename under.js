@@ -1,6 +1,6 @@
 (()=>{
 const rooms=[
-['龙渊','0, −299','98 × 60','潭底 −10　石台 +1　拱顶 +58',23,'从南廊进入，先在低顶石台看见水面，再向北打开整座穹窟。错断岩脊沿潭壁盘旋上升，东岸石廊通向生息泉。','龙族休憩与复原。海晶灯集中于水下和岸线，岩檐间留暗。'],
+['龙渊','0, −299','98 × 60','潭底 −10　石台 +1　拱顶 +58',23,'从南廊进入，先在低顶石台看见水面，再向北打开整座穹窟。错断岩脊沿潭壁盘旋上升，东岸石廊通向生息泉。','潭心的悬珠牵引水丝与碎岩，水下灯纹沿旋流展开。'],
 ['藏锋殿','−34, −185','25 × 31','地坪 +7　顶 +24',6,'天枢阁西侧的兵器库。长轴两侧用厚石墩分出兵器龛，中央空出整条验兵道，北端设一座独立剑台。','顶上覆岩较薄，梁下收拱。用深板岩、铁栅和少量暗铜，沿龛底嵌灯。'],
 ['藏符室','34, −185','19 × 25','地坪 +7　顶 +18',12,'东侧小室存放兵符、印信与封存的军令。沿墙排开石龛，内侧设一张核验石案。','太仪殿保留议事与指挥功能。密室只供核验、保管，沿墙用嵌入式石柜。'],
 ['镇魂窟','−134, −185','45 × 33','地坪 −19　顶 −1',10,'从兵器库西门降下 26 格，抵达战后祭奠的石窟。两侧刻名，尽端留一面素岩，视线从阶道一直落到岩壁。','削去四角，深灰石地面压一道浅色边线。仅在碑座脚下布灯，保留拱顶的暗部。'],
@@ -13,7 +13,7 @@ rooms.forEach((_,j)=>{
 q('#u'+j).classList.toggle('active',i===j);
 const b=q('#uTabs [data-room="'+j+'"]');b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)
 });
-const img=i===0?'dragon31.webp':['dragon','arsenal','seal','memorial','spring'][i]+'30.webp';
+const img=i===0?'dragon32.webp':['dragon','arsenal','seal','memorial','spring'][i]+'30.webp';
 q('#roomInfo').innerHTML='<h3>'+title+'</h3><div>中心 X, Z　'+pos+'<br>平面约 '+size+' 格　·　最薄覆岩 '+cover+' 格<br>Y　'+level+'</div><p>'+layout+'</p><p>'+style+'</p><a href="'+img+'"><img style="display:block;width:100%;border-radius:5px" src="'+img+'" alt="'+title+'方块渲染"></a>';
 }
 rooms.forEach((_,i)=>{q('#u'+i).onclick=q('#uTabs [data-room="'+i+'"]').onclick=()=>pick(i)});
