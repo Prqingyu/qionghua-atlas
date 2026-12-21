@@ -9,8 +9,8 @@
 #key b:before{content:'';display:inline-block;width:12px;height:12px;background:var(--ink);margin-right:6px;border-radius:2px}
 #key small{flex-basis:100%}.zoning .pin:not(.active){opacity:.95;z-index:1}
 @media(max-width:740px){#key{font-size:12px;column-gap:9px}#key small{font-size:12px}.zoning .grid{--size:46svh}#zonesLayer text{font-size:25px}header{gap:2px}nav a{font-size:13px;padding:6px}}
-</style>
-<header><h1>琼华宫 <small>山水图志　卷廿九</small></h1><nav><a href="#plan">正式总图</a><a href="#zones">分区</a><a href="#study">方案预览</a></nav></header>
+</style><link rel="stylesheet" href="under.css">
+<header><h1>琼华宫 <small>山水图志　卷廿九</small></h1><nav><a href="#plan">正式总图</a><a href="#zones">分区</a><a href="#under">山腹</a><a href="#study">方案预览</a></nav></header>
 <main><section id="official"><div class="bar"><h2>总平面图</h2><a href="plan.png" target="_blank">正式图与索引 ↗</a></div>
 <div id="key" hidden>
 <b style="--ink:#ad4632">中区 · 礼仪中轴</b><b style="--ink:#28508a">西区 · 仙山</b><b style="--ink:#216c51">东区 · 园居</b><b style="--ink:#713c85">高区 · 神居</b><b style="--ink:#a6772a">北区 · 附属</b>
@@ -38,13 +38,60 @@
 <p>两室藏在园内水面以上的岩层中。拟从天枢阁侧厅下行，先到西库，再经一道暗门进入东室。入口和联络通道尚未定线。</p>
 <article><h3>西库　藏锋</h3><small>X −34　Z −185　·　25 × 31 格　·　净高 16 格</small><p>长兵沿两壁列架，中央留出取兵和列队的宽道。端景用青玉圆璧衬托倒悬神剑，剑尖抵住石台。</p><a href="arsenal.png?stone=2"><img src="arsenal.png?stone=2" alt="兵器库概念效果图"></a></article>
 <article><h3>东室　藏符</h3><small>X 34　Z −185　·　19 × 25 格　·　净高 10 格</small><p>收低石顶，把光集中在议事案和兵符龛。两侧石壁凿龛收纳军令，黑石案上以白石和青石推演军阵。</p><a href="seal.png?stone=2"><img src="seal.png?stone=2" alt="藏符密室概念效果图" loading="lazy"></a></article>
-<article><h3>后山　部属山居</h3><p>保留上轮山居草案供对照。图上 A–D 为旧选址，本轮优先讨论天枢阁东西两室。</p><a href="rear29.png"><img loading="lazy" src="rear29.png" alt="上轮后山选址草案"></a></article></section></main>
+<article><h3>后山　部属山居</h3><p>保留上轮山居草案供对照。图上 A–D 为旧选址，后山增高后需按山腹方案复核。</p><a href="rear29.png"><img loading="lazy" src="rear29.png" alt="上轮后山选址草案"></a></article></section><section id="under" hidden>
+<div class="bar"><h2>琼华宫 · 山腹藏兵与龙渊</h2><small>初案 01　·　未施工</small></div>
+<div class="uGrid">
+<div>
+<svg id="uMap" viewBox="-182 -368 318 225" role="img" aria-label="天枢阁以下的山腹平面，北侧龙渊，西侧藏锋和镇魂窟，东侧藏符及生息泉">
+<defs><pattern id="fillRock" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V5" stroke="#f9c568" stroke-width="1"/></pattern></defs>
+<image x="-456" y="-456" width="912" height="912" href="map.png"/>
+<rect x="-182" y="-368" width="318" height="225" fill="#102725" opacity=".49"/>
+<g id="uEarth">
+<ellipse cx="0" cy="-299" rx="70" ry="42" fill="url(#fillRock)" stroke="#ffdc88" stroke-width="1" stroke-dasharray="4 2"/>
+<ellipse cx="0" cy="-299" rx="59" ry="36" fill="none" stroke="#ffe5ac" stroke-width=".65"/>
+<path d="M-106 -325L-77 -325 -55 -316" fill="none" stroke="#ffe6a5"/>
+<text x="-109" y="-323" text-anchor="end" fill="#ffda83">后山增高范围</text>
+</g>
+<g fill="#fff4d9"><text x="-113" y="-352" text-anchor="middle">既有石径</text><text x="0" y="-354" text-anchor="middle">北侧山居预留</text>
+<text x="-71" y="-231" text-anchor="middle">42 披霞亭</text><text x="93" y="-231" text-anchor="middle">43 留云斋</text>
+<text x="0" y="-157" text-anchor="middle">11 天枢阁下方</text></g>
+<g id="uWorks">
+<path d="M-134 -185H34 M0 -185V-292 M0 -304H67" fill="none" stroke="#172c32" stroke-width="7"/>
+<path d="M-134 -185H34 M0 -185V-292 M0 -304H67" fill="none" stroke="#e7d6ac" stroke-width="4"/>
+<path d="M-112 -185H-46 M0 -201V-269 M49 -304H55" stroke="#8c5936" stroke-dasharray="1 1" stroke-width="3"/>
+<g id="u0" class="cav"><ellipse cx="0" cy="-299" rx="49" ry="30"/><path fill="#206478" stroke="#87d7dc" stroke-width=".7" d="M-27 -312Q-14 -325 6 -316T32 -306Q44 -295 17 -289T-14 -282Q-28 -287 -27 -295T-27 -312Z"/>
+<path d="M-39 -304Q-30 -330 14 -322M-29 -280Q-2 -270 24 -282" fill="none" stroke="#83b7ad" stroke-width="1.3"/>
+<text x="0" y="-298">A　龙渊</text><text x="0" y="-287" class="fine">潭底 Y −10</text></g>
+<g id="u1" class="cav"><rect x="-46.5" y="-200.5" width="25" height="31"/><path d="M-42 -196V-174 M-26 -196V-174" stroke="#ad9774" stroke-width="3" stroke-dasharray="3 1"/><text x="-34" y="-183">B</text><text x="-34" y="-206">藏锋殿</text></g>
+<g id="u2" class="cav"><rect x="24.5" y="-197.5" width="19" height="25"/><rect x="28" y="-190" width="12" height="10" fill="#446560" stroke="none"/><text x="34" y="-183">C</text><text x="34" y="-204">藏符室</text></g>
+<g id="u3" class="cav"><path d="M-156 -193L-148 -201H-120L-112 -193V-177L-120 -169H-148L-156 -177Z"/><path d="M-151 -194H-118M-151 -176H-118" stroke="#b98465" stroke-width="2" stroke-dasharray="4 2"/><text x="-134" y="-183">D 镇魂窟</text></g>
+<g id="u4" class="cav"><circle cx="67" cy="-304" r="12"/><text x="67" y="-301">E</text><text x="94" y="-302">生息泉</text></g>
+<circle cx="0" cy="-185" r="6" fill="#995a43" stroke="white"/><path d="M-3 -185H3M0 -188V-182" stroke="white"/>
+<text x="7" y="-231" fill="#ffedbc">北向缓降</text><text x="-81" y="-192" text-anchor="middle" fill="#ffedbc">西向降阶</text>
+</g>
+<path d="M-166 -162h50m-50 -2v4m50 -4v4" stroke="white"/><text x="-141" y="-153" fill="white" text-anchor="middle">50 格</text>
+<path d="M120 -354l-4 12 4 -3 4 3Z" fill="white"/><text x="120" y="-333" fill="white" text-anchor="middle">北</text>
+</svg>
+<div class="uOptions"><label><input type="checkbox" checked id="terrainSwitch"> 金色斜线 · 拟增高山体</label><label><input type="checkbox" checked id="roomsSwitch"> 石室与通道</label></div>
+</div>
+<div class="uPanel">
+<small>分室查看　/　游戏内坐标</small>
+<div id="uTabs"><button data-room="0">A 龙渊</button><button data-room="1">B 藏锋殿</button><button data-room="2">C 藏符室</button><button data-room="3">D 镇魂窟</button><button data-room="4">E 生息泉</button></div>
+<div id="roomInfo" aria-live="polite"></div>
+</div></div>
+<div class="uHead"><h3>沿中轴看山腹</h3><small>剖面 X = 0　·　左北右南　·　横纵等比</small></div>
+<div class="slice"><svg id="uSlice" viewBox="-380 -103 240 171" role="img" aria-label="原山线、增高山线、龙渊洞顶及水面的南北剖面"></svg></div>
+<div class="uNote"><b>地形处理</b><p>把新增山体集中在石径南侧。龙渊中心原地面 Y +36，拟抬至 +84，洞顶最高 +58。表面留作山林，井院和住宅退到北坡与两肩，旧山居图中的食堂需另选址。</p>
+<b>通行与水位</b><p>天枢阁下以 Y +7 分流，两翼接藏锋、藏符。西廊自藏锋殿降至镇魂窟，北廊缓降至 +1，先到干燥的临潭石台。潭面拟设在 −3，较主湖水面高 50 格，采用独立水池。入阁暗梯、排水和封门仍待设计。</p></div>
+<p><a href="#study">查看藏锋与藏符的室内效果图 ↗</a></p>
+</section>
+</main>
 <footer>琼华宫　/　第 29 版　　正式图展示已建园区，方案图仅供讨论。</footer>
-<script src="names.js"></script><script>
+<script src="section.js"></script><script src="under.js"></script><script src="names.js"></script><script>
 function show(){
 const hash=location.hash||'#plan',study=hash==='#study',zones=hash==='#zones';
 document.querySelector('#study').hidden=!study;
-document.querySelector('#official').hidden=study;
+document.querySelector('#official').hidden=study||hash==='#under';document.querySelector('#under').hidden=hash!=='#under';
 document.querySelector('#key').hidden=!zones;
 document.querySelector('#zonesLayer').style.display=zones?'block':'none';
 document.body.classList.toggle('zoning',zones);

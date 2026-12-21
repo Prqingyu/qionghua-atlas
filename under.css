@@ -1,0 +1,17 @@
+.uGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:20px}
+#uMap,#uSlice{width:100%;display:block;border-radius:6px}
+#uMap text,#uSlice text{font:600 5px "Microsoft YaHei",sans-serif}
+#uMap text{stroke:#193734;stroke-width:1;paint-order:stroke;stroke-linejoin:round}
+#uMap .cav{fill:#21393d;stroke:#e0d2b1;stroke-width:1;cursor:pointer}
+#uMap .cav.active{stroke:#ffd157;stroke-width:1.6;fill:#335955}
+#uMap .cav text{fill:white;text-anchor:middle;font-size:5.7px}
+#uMap .cav text.fine{font-size:4.6px}
+.uOptions,.uHead,#uTabs{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+.uOptions{font-size:14px;margin-top:8px}.uOptions input{accent-color:#863d2b}
+.uPanel{background:#ece9dc;padding:18px;border-radius:6px}
+#uTabs{margin:12px 0;gap:6px}#uTabs button{font-size:14px;padding:6px 9px}
+#roomInfo div{font-size:14px;border-block:1px solid #c7c8b9;padding:9px 0;margin-top:6px}
+#roomInfo p,.uNote p{margin:10px 0;line-height:1.8}
+.uHead{margin:22px 0 10px}.slice{overflow:auto}#uSlice{min-width:595px;max-width:940px;margin:auto}
+.slice{background:#e6ece5}.uNote{display:grid;grid-template-columns:6em 1fr;align-items:baseline;margin-top:14px}
+@media(max-width:900px){.uGrid{grid-template-columns:1fr;gap:10px}.uNote{display:block}#under .bar{flex-wrap:wrap}.uOptions{font-size:12px}header{flex-wrap:wrap}#uMap text,#uMap .cav text{font-size:7.4px}#uMap .cav text.fine{font-size:6px}}
