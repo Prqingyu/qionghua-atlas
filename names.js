@@ -335,4 +335,4 @@ window.buildings=[
     "x": 39,
     "z": -365
   }
-];
+]
